@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Endangered Language Explorer 🌸</title>
+  <!-- Google Fonts for cute aesthetic -->
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2&display=swap" rel="stylesheet">
+  <style>
+    /* Reset & fonts */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Baloo 2', cursive; }
+    body { background: #FFF0F5; color: #333; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px;}
+    
+    h1 { color: #FF69B4; margin-bottom: 20px; }
+    h2 { color: #FF1493; margin-top: 20px; }
+    
+    /* Buttons */
+    button {
+      background: #FFB6C1;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s;
+      font-size: 16px;
+    }
+    button:hover { transform: scale(1.1); }
+    
+    /* Flashcards section */
+    .flashcards { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+    .card {
+      background: #FFF0F5;
+      border: 2px solid #FFB6C1;
+      border-radius: 15px;
+      width: 150px;
+      height: 150px;
+      margin: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s;
+      text-align: center;
+      padding: 10px;
+    }
+    .card:hover { transform: scale(1.1); background: #FF69B4; color: white; }
+    
+    /* AR Section */
+    #ar-section { margin-top: 40px; width: 100%; text-align: center; }
+    .ar-canvas { width: 100%; height: 400px; border-radius: 15px; border: 2px solid #FFB6C1; }
+
+    footer { margin-top: 40px; color: #FF69B4; }
+  </style>
+</head>
+<body>
+  <h1>🌸 Endangered Language Explorer 🌸</h1>
+  <p>Learn endangered languages through interactive flashcards and AR experiences!</p>
+
+  <h2>Flashcards</h2>
+  <div class="flashcards" id="flashcards">
+    <!-- Flashcards will be generated here -->
+  </div>
+
+  <h2>AR Experience</h2>
+  <p>Scan the marker to see the object in AR and hear its name!</p>
+  <div id="ar-section">
+    <a-scene embedded arjs class="ar-canvas">
+      <a-marker preset="hiro">
+        <a-box position="0 0.5 0" material="color: #FF69B4;"></a-box>
+        <a-sound src="#wordSound" autoplay="true"></a-sound>
+      </a-marker>
+      <a-entity camera></a-entity>
+    </a-scene>
+    <audio id="wordSound" src="https://www.soundjay.com/button/sounds/button-3.mp3"></audio>
+  </div>
+
+  <footer>Created for SDG 4 & SDG 10 🌱</footer>
+
+  <!-- Scripts -->
+  <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+  <script src="https://cdn.rawgit.com/jeromeetienne/AR.js/2.2.1/aframe/build/aframe-ar.js"></script>
+  <script>
+    // Sample endangered language words (can expand)
+    const words = [
+      { language: "Ainu", word: "Kamuy", meaning: "God / Spirit" },
+      { language: "Kalaallisut", word: "Ataasi", meaning: "One" },
+      { language: "Nahuatl", word: "Cualli", meaning: "Good" },
+      { language: "Sami", word: "Bassi", meaning: "Forest" },
+      { language: "Yuchi", word: "Ehki", meaning: "Water" }
+    ];
+
+    const flashcardsContainer = document.getElementById('flashcards');
+
+    words.forEach((item, index) => {
+      const card = document.createElement('div');
+      card.classList.add('card');
+      card.innerHTML = `<strong>${item.word}</strong><br><small>${item.language}</small>`;
+      card.addEventListener('click', () => {
+        alert(`Word: ${item.word}\nLanguage: ${item.language}\nMeaning: ${item.meaning}`);
+        // Optionally play a sound here
+      });
+      flashcardsContainer.appendChild(card);
+    });
+  </script>
+</body>
+</html>
